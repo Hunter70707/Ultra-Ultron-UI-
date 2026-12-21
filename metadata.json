@@ -1,0 +1,6 @@
+{
+  "name": "ULTRON AI",
+  "description": "Futuristic personal AI assistant desktop interface with a living holographic 3D environment, masked male guardian, cybernetic eagle, rotating holographic Earth, and unified multi-workspace controls.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

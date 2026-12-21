@@ -1,0 +1,280 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --ultron-bg: #020711;
+  --ultron-bg-secondary: #061326;
+  --ultron-surface: #081830;
+  --ultron-primary: #087bff;
+  --ultron-secondary: #1c5fff;
+  --ultron-accent: #00d9ff;
+  --ultron-highlight: #a5e8ff;
+  --ultron-text: #f2f7ff;
+  --ultron-text-muted: #8ba6c8;
+  --ultron-border: #1969d8;
+  --ultron-glow: 0.85;
+  --ultron-alpha: 0.72;
+  --ultron-blur: 14px;
+  --ultron-radius: 14px;
+  --ultron-font-scale: 1;
+  --ultron-anim-speed: 1;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: var(--ultron-bg);
+    color: var(--ultron-text);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    font-size: calc(15px * var(--ultron-font-scale));
+  }
+
+  .font-display {
+    font-family: 'Oxanium', 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+
+  .font-mono-num {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.ultron-glass {
+  background-color: color-mix(in srgb, var(--ultron-surface) 82%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ultron-border) 42%, transparent);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35),
+    0 0 calc(20px * var(--ultron-glow)) color-mix(in srgb, var(--ultron-primary) 16%, transparent);
+}
+
+.ultron-glass-strong {
+  background-color: color-mix(in srgb, var(--ultron-bg-secondary) 92%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ultron-border) 55%, transparent);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.42),
+    0 0 calc(24px * var(--ultron-glow)) color-mix(in srgb, var(--ultron-primary) 22%, transparent);
+}
+
+.ultron-glow-text {
+  text-shadow: 0 0 calc(18px * var(--ultron-glow)) color-mix(in srgb, var(--ultron-accent) 45%, transparent);
+}
+
+.ultron-active-nav {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--ultron-primary) 72%, #000 10%) 0%,
+    color-mix(in srgb, var(--ultron-secondary) 38%, transparent) 100%
+  );
+  border: 1px solid color-mix(in srgb, var(--ultron-accent) 75%, transparent);
+  box-shadow: 0 0 calc(18px * var(--ultron-glow)) color-mix(in srgb, var(--ultron-primary) 42%, transparent),
+    inset 0 0 12px color-mix(in srgb, var(--ultron-accent) 22%, transparent);
+}
+
+.ultron-input-bar {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--ultron-bg-secondary) 88%, transparent) 0%,
+    color-mix(in srgb, var(--ultron-bg) 94%, transparent) 100%
+  );
+  border: 1.5px solid color-mix(in srgb, var(--ultron-accent) 62%, var(--ultron-primary));
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.52),
+    0 0 calc(28px * var(--ultron-glow)) color-mix(in srgb, var(--ultron-primary) 34%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--ultron-highlight) 28%, transparent);
+}
+
+.ultron-input-bar:focus-within {
+  border-color: var(--ultron-accent);
+  box-shadow: 0 14px 42px rgba(0, 0, 0, 0.55),
+    0 0 calc(36px * var(--ultron-glow)) color-mix(in srgb, var(--ultron-accent) 45%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--ultron-highlight) 42%, transparent);
+}
+
+.ultron-chamfer {
+  clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0 calc(100% - 16px), 0 16px);
+}
+
+/* Outer glowing electric-blue HUD window border */
+.ultron-window-frame {
+  box-shadow:
+    inset 0 0 0 1.5px color-mix(in srgb, var(--ultron-accent) 62%, var(--ultron-primary)),
+    inset 0 0 28px color-mix(in srgb, var(--ultron-primary) 28%, transparent),
+    0 0 36px color-mix(in srgb, var(--ultron-primary) 28%, transparent);
+}
+
+/* Left sidebar glowing glass panel with sharp corner energy */
+.ultron-sidebar-shell {
+  position: relative;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--ultron-bg-secondary) 86%, transparent) 0%,
+    color-mix(in srgb, var(--ultron-bg) 90%, transparent) 55%,
+    color-mix(in srgb, var(--ultron-bg-secondary) 88%, transparent) 100%
+  );
+  border: 1.5px solid color-mix(in srgb, var(--ultron-accent) 65%, var(--ultron-primary));
+  box-shadow:
+    0 12px 42px rgba(0, 0, 0, 0.58),
+    0 0 calc(28px * var(--ultron-glow)) color-mix(in srgb, var(--ultron-primary) 34%, transparent),
+    inset 0 0 22px color-mix(in srgb, var(--ultron-primary) 16%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--ultron-highlight) 48%, transparent);
+}
+
+/* Sidebar bottom status chamfered sub-panel */
+.ultron-status-card {
+  position: relative;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--ultron-surface) 84%, transparent) 0%,
+    color-mix(in srgb, var(--ultron-bg) 92%, transparent) 100%
+  );
+  border: 1.5px solid color-mix(in srgb, var(--ultron-accent) 68%, var(--ultron-primary));
+  box-shadow:
+    0 0 calc(20px * var(--ultron-glow)) color-mix(in srgb, var(--ultron-primary) 30%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--ultron-highlight) 38%, transparent);
+}
+
+/* Hexagonal pointed HUD frame (uses SVG-like crisp border via wrapper + inner fill) */
+.ultron-hex-wrap {
+  position: relative;
+  display: inline-flex;
+  padding: 1.5px;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--ultron-accent) 85%, #fff 8%),
+    color-mix(in srgb, var(--ultron-primary) 92%, transparent),
+    color-mix(in srgb, var(--ultron-accent) 88%, #fff 8%)
+  );
+  filter: drop-shadow(0 0 calc(10px * var(--ultron-glow)) color-mix(in srgb, var(--ultron-primary) 55%, transparent));
+  clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 16px 100%, 0 50%);
+}
+
+.ultron-hex-inner {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--ultron-bg-secondary) 86%, transparent) 0%,
+    color-mix(in srgb, var(--ultron-bg) 92%, transparent) 100%
+  );
+  clip-path: polygon(15px 0, calc(100% - 15px) 0, 100% 50%, calc(100% - 15px) 100%, 15px 100%, 0 50%);
+}
+
+.ultron-hex-card-wrap {
+  position: relative;
+  padding: 1.5px;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--ultron-highlight) 85%, transparent),
+    color-mix(in srgb, var(--ultron-primary) 78%, transparent),
+    color-mix(in srgb, var(--ultron-accent) 90%, transparent)
+  );
+  filter: drop-shadow(0 0 calc(10px * var(--ultron-glow)) color-mix(in srgb, var(--ultron-primary) 42%, transparent));
+  clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0 calc(100% - 16px), 0 16px);
+}
+
+.ultron-hex-card-inner {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--ultron-bg-secondary) 84%, transparent) 0%,
+    color-mix(in srgb, var(--ultron-bg) 90%, transparent) 100%
+  );
+  clip-path: polygon(15px 0, calc(100% - 15px) 0, 100% 15px, 100% calc(100% - 15px), calc(100% - 15px) 100%, 15px 100%, 0 calc(100% - 15px), 0 15px);
+}
+
+/* Bottom hexagonal chat capsule frame */
+.ultron-chat-hex-wrap {
+  position: relative;
+  padding: 1.5px;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--ultron-accent) 96%, #fff 12%) 0%,
+    color-mix(in srgb, var(--ultron-primary) 88%, transparent) 22%,
+    color-mix(in srgb, var(--ultron-accent) 72%, var(--ultron-primary)) 50%,
+    color-mix(in srgb, var(--ultron-primary) 88%, transparent) 78%,
+    color-mix(in srgb, var(--ultron-accent) 96%, #fff 12%) 100%
+  );
+  filter: drop-shadow(0 0 calc(16px * var(--ultron-glow)) color-mix(in srgb, var(--ultron-primary) 55%, transparent));
+  clip-path: polygon(28px 0, calc(100% - 28px) 0, 100% 50%, calc(100% - 28px) 100%, 28px 100%, 0 50%);
+}
+
+.ultron-chat-hex-wrap:focus-within {
+  filter: drop-shadow(0 0 calc(22px * var(--ultron-glow)) color-mix(in srgb, var(--ultron-accent) 68%, transparent));
+}
+
+.ultron-chat-hex-inner {
+  width: 100%;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--ultron-bg-secondary) 86%, transparent) 0%,
+    color-mix(in srgb, var(--ultron-bg) 95%, transparent) 100%
+  );
+  clip-path: polygon(27px 0, calc(100% - 27px) 0, 100% 50%, calc(100% - 27px) 100%, 27px 100%, 0 50%);
+}
+
+/* Quick action sleek dark capsule button */
+.ultron-quick-btn {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--ultron-bg-secondary) 86%, transparent) 0%,
+    color-mix(in srgb, var(--ultron-bg) 92%, transparent) 100%
+  );
+  border: 1px solid color-mix(in srgb, var(--ultron-accent) 44%, var(--ultron-border));
+  box-shadow:
+    0 4px 14px rgba(0, 0, 0, 0.48),
+    inset 0 1px 0 color-mix(in srgb, var(--ultron-highlight) 22%, transparent);
+}
+
+.ultron-quick-btn:hover {
+  border-color: var(--ultron-accent);
+  box-shadow:
+    0 0 16px color-mix(in srgb, var(--ultron-accent) 36%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--ultron-highlight) 38%, transparent);
+}
+
+.ultron-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.ultron-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.ultron-scroll::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--ultron-primary) 38%, transparent);
+  border-radius: 999px;
+}
+
+.ultron-scroll::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--ultron-accent) 65%, transparent);
+}
+
+@keyframes ultron-sweep {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.ultron-underline-sweep {
+  position: relative;
+  overflow: hidden;
+}
+
+.ultron-underline-sweep::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--ultron-highlight) 85%, transparent), transparent);
+  animation: ultron-sweep calc(3.6s / max(0.3, var(--ultron-anim-speed))) ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ultron-underline-sweep::after {
+    animation: none;
+  }
+}
