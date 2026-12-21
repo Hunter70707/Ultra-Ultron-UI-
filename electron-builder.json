@@ -7,7 +7,8 @@
   "files": [
     "dist/**/*",
     "electron/**/*",
-    "package.json"
+    "package.json",
+    "!node_modules/**/*"
   ],
   "extraMetadata": {
     "main": "electron/main.cjs"
@@ -16,16 +17,29 @@
     "target": [
       {
         "target": "nsis",
-        "arch": ["x64"]
+        "arch": [
+          "x64"
+        ]
       },
       {
         "target": "portable",
-        "arch": ["x64"]
+        "arch": [
+          "x64"
+        ]
       }
-    ]
+    ],
+    "icon": "electron/icon.ico",
+    "signAndEditExecutable": false
   },
   "nsis": {
     "oneClick": false,
-    "allowToChangeInstallationDirectory": true
+    "allowToChangeInstallationDirectory": true,
+    "artifactName": "ULTRON-AI-Setup-${version}.${ext}",
+    "shortcutName": "ULTRON AI"
+  },
+  "asar": true,
+  "npmRebuild": false,
+  "portable": {
+    "artifactName": "ULTRON-AI-${version}-Portable.${ext}"
   }
 }

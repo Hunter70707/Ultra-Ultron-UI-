@@ -1,7 +1,10 @@
 {
-  "name": "react-example",
+  "name": "ultra-ultron-ui",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "description": "ULTRON AI — futuristic personal AI assistant desktop interface with a live holographic HUD, voice/chat capsule, 108 themes, Agents, Memory, Tools and Settings.",
+  "main": "electron/main.cjs",
+  "author": "Hunter70707",
   "type": "module",
   "scripts": {
     "dev": "tsx server.ts",
@@ -9,7 +12,10 @@
     "start": "node server.ts",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "desktop": "electron .",
+    "build:win": "vite build && electron-builder --win --config electron-builder.json",
+    "dist:win": "electron-builder --win --config electron-builder.json"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
@@ -25,14 +31,16 @@
     "vite": "^8.3.0"
   },
   "devDependencies": {
+    "@types/express": "^4.17.21",
     "@types/node": "^22.14.0",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "autoprefixer": "^10.4.21",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
     "esbuild": "^0.25.0",
     "tailwindcss": "^4.3.3",
     "tsx": "^4.21.0",
-    "typescript": "^7.0.2",
-    "@types/express": "^4.17.21"
+    "typescript": "^7.0.2"
   }
 }
