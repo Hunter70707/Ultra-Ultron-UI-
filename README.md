@@ -6,6 +6,8 @@
 
 **Dream Big. Build Greater.**
 
+> The main ULTRON UI project — a futuristic AI-assistant desktop interface (React + TypeScript). Interactive UI with sample data; live AI chat needs the backend connected (see below), and there is no downloadable release yet.
+
 ![ULTRON AI Assistant Dashboard](public/assets/aistudio/Ultron_AI_Assistant_Dashboard_cf8c3ae9.png)
 
 [![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
@@ -21,10 +23,13 @@
 
 ## 📥 Download for Windows
 
-Get the ready-to-run Windows app from the **[Releases page](https://github.com/Hunter70707/Ultra-Ultron-UI-/releases)**:
+> **Honest status:** there is no published release yet, so there is no ready-to-run
+> `.exe` to download right now. This is the main, actively developed ULTRON UI
+> (React + TypeScript) — run it from source with the steps in
+> [Run Locally](#-run-locally-web) below, or build the Windows app yourself with
+> `bun run build:win`. A downloadable release will be added here when it is ready.
 
-| File | What it is |
-|---|---|
+---|---|
 | **`ULTRON-AI-1.0.0-Portable.exe`** | Portable app — double-click and run, no installation needed |
 
 > The desktop app opens the full ULTRON interface offline. Live AI chat turns on when the app is connected to the ULTRON backend server (see [Connecting Live AI](#-connecting-live-ai) below) — until then it truthfully shows **Offline** status.
